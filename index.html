@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羊了个羊 - Sheep Match</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景音乐 -->
+    <audio id="bgMusic" loop>
+        <source src="background.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="game-container">
+        <!-- 游戏头部 -->
+        <div class="game-header">
+            <div class="level-info">
+                <span id="level">第 1 关</span>
+            </div>
+            <h1 class="game-title">🐑 羊了个羊</h1>
+            <div class="game-stats">
+                <button class="music-btn" id="musicBtn">🔇</button>
+                <span id="moves">步数: 0</span>
+            </div>
+        </div>
+
+        <!-- 游戏区域 -->
+        <div class="game-board" id="gameBoard">
+            <!-- 卡牌将在这里动态生成 -->
+        </div>
+
+        <!-- 槽位区域 -->
+        <div class="slot-area">
+            <div class="slots" id="slots">
+                <!-- 7个槽位 -->
+                <div class="slot" data-index="0"></div>
+                <div class="slot" data-index="1"></div>
+                <div class="slot" data-index="2"></div>
+                <div class="slot" data-index="3"></div>
+                <div class="slot" data-index="4"></div>
+                <div class="slot" data-index="5"></div>
+                <div class="slot" data-index="6"></div>
+            </div>
+        </div>
+
+        <!-- 开始界面 -->
+        <div class="overlay" id="startOverlay">
+            <div class="modal">
+                <h2 class="modal-title">🐑 羊了个羊</h2>
+                <p class="modal-subtitle">三消消除游戏</p>
+                <button class="start-btn" id="startBtn">开始游戏</button>
+                <div class="rules">
+                    <h3>游戏规则</h3>
+                    <p>• 点击卡牌移动到下方槽位</p>
+                    <p>• 三个相同图案自动消除</p>
+                    <p>• 槽位满了游戏结束</p>
+                    <p>• 消除所有卡牌获胜</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏结束界面 -->
+        <div class="overlay" id="gameOverOverlay" style="display: none;">
+            <div class="modal">
+                <h2 class="modal-title" id="gameOverTitle">游戏结束</h2>
+                <p class="modal-message" id="gameOverMessage"></p>
+                <button class="start-btn" id="restartBtn">再玩一次</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
